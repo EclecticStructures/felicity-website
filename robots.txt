@@ -1,0 +1,4 @@
+# Felicity Contract Furnishings
+# Cloudflare adds its managed crawler rules above this file.
+
+Sitemap: https://felicitycontract.com/sitemap.xml

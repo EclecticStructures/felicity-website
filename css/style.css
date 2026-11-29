@@ -56,8 +56,21 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a   { color: inherit; }
+
+/* Hidden on screen, still read by screen readers (form labels) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
 
 /* ----- BACKGROUND UTILITY ----- */
 /* sections that should match the body background exactly */
@@ -667,7 +680,7 @@ a   { color: inherit; }
     font-style: italic;
     font-size: inherit;
     color: var(--scarlet);
-    opacity: 0.38;
+    opacity: 0.6;
     letter-spacing: 0.04em;
 }
 
@@ -692,6 +705,30 @@ a   { color: inherit; }
     color: var(--cream);
     border-color: var(--scarlet);
 }
+
+.form-submit:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Spam trap: off-screen, never seen or tabbed to by people */
+.form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.form-status {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    color: var(--scarlet);
+    line-height: 1.6;
+}
+
+.form-status a { color: var(--scarlet); }
 
 /* =========================================
    ABOUT — HERO
@@ -863,6 +900,26 @@ a   { color: inherit; }
     color: var(--scarlet);
     opacity: 0.5;
 }
+
+/* =========================================
+   404 — PAGE NOT FOUND
+   ========================================= */
+.notfound {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+    padding: 0 28px;
+}
+.notfound-heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 7vw, 6rem);
+    color: var(--scarlet);
+    line-height: 1.05;
+}
+.notfound .cta-link { align-self: center; }
 
 /* =========================================
    SITE FOOTER

@@ -59,3 +59,58 @@ const fadeObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 fadeEls.forEach(el => fadeObserver.observe(el));
+
+// ----- Contact form -----
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {
+    const status    = document.getElementById('form-status');
+    const submitBtn = contactForm.querySelector('.form-submit');
+    const startedAt = contactForm.querySelector('[name="started_at"]');
+    const FALLBACK  = 'Something went wrong. Please email <a href="mailto:shelley@felicitycontract.com">shelley@felicitycontract.com</a> directly.';
+    const MESSAGES  = {
+        sent:    'Thank you. Shelley will be in touch soon.',
+        invalid: 'Please add your name and a valid email address.',
+        error:   FALLBACK,
+    };
+
+    const showStatus = (result) => {
+        status.innerHTML = MESSAGES[result] || FALLBACK;
+        status.hidden = false;
+    };
+
+    startedAt.value = String(Date.now());
+
+    // No-JavaScript fallback lands back here with ?form=sent|invalid|error
+    const returned = new URLSearchParams(window.location.search).get('form');
+    if (returned) {
+        showStatus(returned);
+        contactForm.classList.add('visible');
+    }
+
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        status.hidden = true;
+
+        let result = 'error';
+        try {
+            const res  = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { Accept: 'application/json' },
+            });
+            const body = await res.json();
+            result = body.result || 'error';
+        } catch {
+            result = 'error';
+        }
+
+        showStatus(result);
+        if (result === 'sent') {
+            contactForm.reset();
+            startedAt.value = String(Date.now());
+        }
+        submitBtn.disabled = false;
+    });
+}
