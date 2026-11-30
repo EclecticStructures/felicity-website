@@ -1,7 +1,9 @@
 # Response headers. Same syntax on Cloudflare Pages and Netlify.
 # Not served as a page; the host reads it at deploy time.
-# The CSP is report-only: browsers log violations to the console but block
-# nothing. Switch it to Content-Security-Policy once the console stays clean.
+# The CSP is enforced (switched from report-only 2026-11-29, after a clean
+# console check: the only violations seen came from the founder's own browser
+# extensions). A new third-party script, font or image host must be added to
+# the matching directive below, or browsers will block it.
 
 /*
   Strict-Transport-Security: max-age=31536000
@@ -10,7 +12,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 # Images and fonts: 7 days. Kept short because file names are not versioned;
 # a replaced image under the same name reaches repeat visitors within a week.
